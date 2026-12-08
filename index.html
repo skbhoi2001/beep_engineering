@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fresher Feed</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <p class="eyebrow">Jobs for 0-1 years</p>
+        <h1>Fresher Feed</h1>
+      </header>
+
+      <section class="filters" aria-label="Job filters">
+        <label class="search-field">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="Title or company" autocomplete="off" />
+        </label>
+
+        <label class="city-field">
+          <span>City</span>
+          <select id="city">
+            <option value="">All cities</option>
+          </select>
+        </label>
+      </section>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <section id="jobs" class="jobs" aria-live="polite">
+        <p class="status">Loading jobs...</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
