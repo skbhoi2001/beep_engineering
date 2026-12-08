@@ -16,8 +16,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background:
-    linear-gradient(180deg, #edf4ef 0, var(--paper) 220px);
+  background: linear-gradient(180deg, #edf4ef 0, var(--paper) 220px);
   color: var(--ink);
   font-family: "Avenir Next", "Segoe UI", sans-serif;
 }

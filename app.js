@@ -2,7 +2,7 @@ const cityAliases = {
   bangalore: "Bengaluru",
   gurgaon: "Gurugram",
   delhi: "New Delhi",
-  "navi mumbai": "Mumbai"
+  "navi mumbai": "Mumbai",
 };
 
 const searchInput = document.querySelector("#search");
@@ -14,9 +14,12 @@ let jobs = [];
 
 function normalizeCity(city) {
   const cleaned = city.trim();
-  return cityAliases[cleaned.toLowerCase()] || cleaned
-    .toLowerCase()
-    .replace(/\b\w/g, character => character.toUpperCase());
+  return (
+    cityAliases[cleaned.toLowerCase()] ||
+    cleaned
+      .toLowerCase()
+      .replace(/\b\w/g, (character) => character.toUpperCase())
+  );
 }
 
 function minimumYears(experience) {
@@ -35,9 +38,9 @@ function isFresher(job) {
 function removeDuplicates(items) {
   const seen = new Set();
 
-  return items.filter(job => {
+  return items.filter((job) => {
     const key = [job.company, job.title, normalizeCity(job.city)]
-      .map(value => value.trim().toLowerCase())
+      .map((value) => value.trim().toLowerCase())
       .join("|");
 
     if (seen.has(key)) return false;
@@ -59,7 +62,7 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("en-IN", {
     day: "numeric",
     month: "short",
-    year: "numeric"
+    year: "numeric",
   }).format(date);
 }
 
@@ -67,8 +70,9 @@ function render() {
   const query = searchInput.value.trim().toLowerCase();
   const selectedCity = citySelect.value;
 
-  const filtered = jobs.filter(job => {
-    const matchesCity = !selectedCity || normalizeCity(job.city) === selectedCity;
+  const filtered = jobs.filter((job) => {
+    const matchesCity =
+      !selectedCity || normalizeCity(job.city) === selectedCity;
     const searchable = `${job.title} ${job.company}`.toLowerCase();
     const matchesQuery = !query || searchable.includes(query);
     return matchesCity && matchesQuery;
@@ -81,7 +85,9 @@ function render() {
     return;
   }
 
-  jobsContainer.innerHTML = filtered.map(job => `
+  jobsContainer.innerHTML = filtered
+    .map(
+      (job) => `
     <article class="job">
       <div>
         <div class="job-topline">
@@ -96,11 +102,15 @@ function render() {
       </div>
       <a class="apply" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">View job</a>
     </article>
-  `).join("");
+  `,
+    )
+    .join("");
 }
 
 function populateCities(items) {
-  const cities = [...new Set(items.map(job => normalizeCity(job.city)))].sort();
+  const cities = [
+    ...new Set(items.map((job) => normalizeCity(job.city))),
+  ].sort();
 
   for (const city of cities) {
     const option = document.createElement("option");
@@ -123,7 +133,8 @@ async function init() {
     populateCities(jobs);
     render();
   } catch (error) {
-    jobsContainer.innerHTML = '<p class="status">Could not load the feed. Start a local server and try again.</p>';
+    jobsContainer.innerHTML =
+      '<p class="status">Could not load the feed. Start a local server and try again.</p>';
     resultCount.textContent = "";
   }
 }
